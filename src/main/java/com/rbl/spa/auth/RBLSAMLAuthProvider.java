@@ -7,7 +7,6 @@ import org.springframework.security.saml2.provider.service.authentication.Saml2A
 import org.springframework.security.saml2.provider.service.authentication.Saml2Authentication;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -30,27 +29,21 @@ public class RBLSAMLAuthProvider extends
 
         Map<String, Object> newMap = SAMLAttributeUtils.mapSAMLAttributes(attributes);
 
-        Object groupsObject = newMap.get("groups");
-        log.info("Type of groups: {}", groupsObject.getClass().getName());
-
-        ArrayList<String> groups = (ArrayList<String>) groupsObject;
-
+        String displayName = newMap.get("displayname").toString();
         String givenName = newMap.get("givenname").toString();
         String surname = newMap.get("surname").toString();
-        String displayname = newMap.get("displayname").toString();
-        String emailaddress = newMap.get("emailaddress").toString();
+        String emailAddress = newMap.get("emailaddress").toString();
+        String name = newMap.get("name").toString();
 
-        int index = emailaddress.indexOf("@");
-        String username = emailaddress.substring(0, index);
+        int index = emailAddress.indexOf("@");
+        String username = emailAddress.substring(0, index);
 
         RBLUser user = new RBLUser();
         user.setGivenName(givenName);
         user.setSurName(surname);
         user.setUsername(username);
-        user.setName(displayname);
-        user.setMail(emailaddress);
-        user.setGroups(groups);
-
+        user.setName(displayName);
+        user.setMail(emailAddress);
 
         return user;
     }
